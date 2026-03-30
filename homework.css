@@ -1,0 +1,167 @@
+/* ===== Base reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+
+html, body {
+  height: 100%;
+}
+
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("img/background.jpg") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* ===== Navbar (desktop) ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 40px;
+  min-height: 70px;
+  background-color: transparent;
+
+  /* key for responsiveness */
+  flex-wrap: wrap;
+}
+
+.logo h2 {
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1;
+  color: red;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+
+  /* remove margin-left auto; space-between already handles layout */
+  margin-left: 0;
+
+  /* allow wrapping on smaller widths */
+  flex-wrap: wrap;
+}
+
+.menu a {
+  text-decoration: none;
+  position: relative;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: white;
+}
+
+/* underline animation */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: blue;
+  transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* Search */
+.search {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.search input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 180px;
+}
+
+.search button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.search button:hover {
+  background-color: black;
+  color: white;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .logo h2 {
+    font-size: 32px;
+  }
+
+  .menu {
+    gap: 18px;
+  }
+
+  .search input {
+    min-width: 140px;
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    flex: 1 1 auto;
+  }
+
+  /* Put search on the right of logo (row 1) */
+  .search {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .search input {
+    min-width: 0;
+    width: 140px;
+  }
+
+  /* Make menu go to next line (row 2) */
+  .menu {
+    flex: 1 1 100%;
+    gap: 14px;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .menu a {
+    padding: 6px 4px;
+  }
+}
